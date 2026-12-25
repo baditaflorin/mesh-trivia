@@ -335,9 +335,9 @@ export function Trivia({ roomId, myName, myPeerId, customPackJson }: Props) {
           </div>
           {playerCount <= 1 && (
             <p className="trivia-hint trivia-solo-hint">
-              You&rsquo;re the only one here. Open this page on another phone (or just a second
-              browser tab) in the same room <code>{roomId}</code> — that&rsquo;s your second player.
-              Use the 📡 button to share a join link.
+              You&rsquo;re the only one here. Tap Invite and scan the code with another phone (or
+              just open a second browser tab) to join room <code>{roomId}</code> — that&rsquo;s your
+              second player.
             </p>
           )}
           {!customPack && (
