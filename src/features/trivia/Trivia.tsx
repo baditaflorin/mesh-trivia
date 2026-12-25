@@ -4,10 +4,9 @@ import { createRoomSync } from "../sync/yjsRoom";
 import { createClockSync } from "../sync/clockSync";
 import { maybeFetchTurnCredentials } from "../sync/iceConfig";
 import { BUILTIN_PACKS, type ChoiceIndex, type QuestionPack, validatePack } from "./packs";
-import { basePoints, FIRST_CORRECT_BONUS } from "./scoring";
+import { ANSWER_WINDOW_MS, basePoints, FIRST_CORRECT_BONUS } from "./scoring";
 
 const REVEAL_DELAY_MS = 1200; // delay between press and "answer buttons appear"
-const ANSWER_WINDOW_MS = 30_000;
 
 type Props = {
   roomId: string;

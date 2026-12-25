@@ -18,7 +18,7 @@ There's no host phone, no app to install, no account. You can play with a hundre
 - Each phone joins a Yjs room over y-webrtc and runs the [mesh clock-sync](src/features/sync/clockSync.ts) primitive from `mesh-firefly-walk`.
 - The game state is a `Y.Map<"singleton", { pack, currentIdx, revealAtMesh, showAnswer }>`. `revealAtMesh` is the mesh-time at which the four colored buttons unlock.
 - Each answer is `Y.Map<peerId, { choice, atMesh }>`, keyed by question index.
-- Scoring: `points = max(0, 1000 - (atMesh - revealAtMesh))` for correct answers, plus a +500 bonus for the first-correct. Wrong answers score 0. ([ADR 0002](docs/adr/0002-mesh-time-scoring.md))
+- Scoring: 1000 points for a correct answer, falling evenly to 0 over the 30 seconds a question is open, plus a +500 bonus for the first-correct. Wrong answers score 0. ([ADR 0002](docs/adr/0002-mesh-time-scoring.md))
 - Packs are a flat JSON schema. Bundled packs ship with the app; users can paste their own in Settings, validated by a hand-rolled schema. ([ADR 0003](docs/adr/0003-pack-format.md))
 
 ## Question pack format
